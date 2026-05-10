@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARSENAL // NEURAL_ULTIMATE_X.0_OVERCLOCK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@400;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --plasma: #00ffcc;
+            --plasma-glow: rgba(0, 255, 204, 0.6);
+            --overclock-red: #ff003c;
+            --overclock-glow: rgba(255, 0, 60, 0.4);
+            --covert: #eb4b4b;
+            --void: #010204;
+            --panel: rgba(8, 12, 20, 0.98);
+            --border: rgba(0, 255, 204, 0.2);
+            --gold: #ffcc00;
+            --font-main: 'Space Grotesk', sans-serif;
+            --font-accent: 'Syncopate', sans-serif;
+            --font-data: 'Orbitron', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; cursor: crosshair; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background-color: var(--void);
+            color: #e0e0e0;
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 204, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 60, 0.05) 0%, transparent 40%),
+                #020305;
+        }
+
+        /* CRT / Scanline Overlays */
+        body::before {
+            content: " ";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 3px 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch-text {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; perspective: 1200px; }
+        .bg-grid {
+            position: absolute; width: 400%; height: 400%; top: -150%; left: -150%;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px), 
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 80px 80px; transform: rotateX(55deg); 
+            animation: grid-advance 20s linear infinite;
+            opacity: 0.4;
+        }
+        @keyframes grid-advance { 
+            0% { transform: rotateX(55deg) translateY(0); } 
+            100% { transform: rotateX(55deg) translateY(80px); } 
+        }
+
+        header {
+            padding: 40px 6%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(40px);
+            position: sticky; top: 0; z-index: 3000; 
+            background: rgba(1, 2, 4, 0.92);
+        }
+
+        .brand {
+            font-family: var(--font-accent); font-weight: 900; font-size: 1.8rem; color: #fff;
+            text-decoration: none; letter-spacing: 12px; text-shadow: 0 0 25px var(--plasma);
+            position: relative;
+        }
+        .brand span { color: var(--plasma); font-size: 0.9rem; letter-spacing: 2px; display: block; }
+
+        .category-nav {
+            background: rgba(2, 4, 8, 0.98);
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: center;
+            gap: 10px; padding: 0;
+            position: sticky; top: 115px; z-index: 2999;
+            backdrop-filter: blur(20px);
+        }
+
+        .cat-item {
+            font-family: var(--font-data); font-size: 0.65rem; color: #666;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
+            padding: 20px 25px; transition: all 0.3s; position: relative;
+            border-bottom: 2px solid transparent;
+        }
+
+        .cat-item:hover, .cat-item.active {
+            color: var(--plasma);
+            background: rgba(0, 255, 204, 0.05);
+            border-bottom: 2px solid var(--plasma);
+        }
+
+        /* Massive Shop Grid */
+        .shop-grid {
+            display: grid; grid-template-columns: repeat(12, 1fr); gap: 25px;
+            padding: 80px 40px; max-width: 1900px; margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--panel); border: 1px solid var(--border);
+            position: relative; padding: 40px; display: flex; flex-direction: column;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px);
+            overflow: hidden;
+        }
+
+        .product-card::after {
+            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(transparent, rgba(0, 255, 204, 0.03), transparent);
+            transform: rotate(45deg); transition: 0.8s; pointer-events: none;
+        }
+
+        .product-card:hover {
+            border-color: var(--plasma);
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 204, 0.1);
+        }
+
+        .product-card:hover::after { top: 100%; left: 100%; }
+
+        .product-image {
+            max-width: 100%; max-height: 280px; object-fit: contain; margin: 30px auto;
+            transition: 0.7s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.8));
+        }
+
+        .product-card:hover .product-image { transform: scale(1.08) translateY(-10px); filter: drop-shadow(0 0 40px var(--plasma-glow)); }
+
+        .data-tag {
+            font-family: var(--font-data); font-size: 0.6rem; color: var(--plasma);
+            background: rgba(0, 255, 204, 0.05); padding: 8px 15px; width: fit-content;
+            border: 1px solid var(--border); border-left: 4px solid var(--plasma); 
+            margin-bottom: 20px; text-transform: uppercase;
+        }
+
+        .spec-list {
+            margin: 25px 0; padding: 0; list-style: none;
+            font-family: var(--font-mono); font-size: 0.75rem; color: #888;
+        }
+        .spec-list li { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 12px 0; display: flex; justify-content: space-between; align-items: center; }
+        .spec-list li span { color: #fff; font-weight: 500; }
+
+        .price-hud { font-family: var(--font-data); font-size: 1.8rem; color: #fff; margin: 25px 0; border-top: 1px solid var(--border); padding-top: 20px; }
+        .price-hud span { font-size: 0.6rem; color: var(--plasma); display: block; letter-spacing: 3px; margin-bottom: 5px; }
+
+        .glitch-btn {
+            background: transparent; border: 1px solid var(--plasma); color: var(--plasma);
+            padding: 20px; font-family: var(--font-accent); font-size: 0.75rem;
+            transition: 0.3s; clip-path: polygon(0 0, 95% 0, 100% 30%, 100% 100%, 5% 100%, 0 70%);
+            text-decoration: none; text-align: center; font-weight: bold;
+            cursor: pointer; position: relative; overflow: hidden; letter-spacing: 2px;
+        }
+
+        .glitch-btn:hover { background: var(--plasma); color: var(--void); box-shadow: 0 0 40px var(--plasma-glow); }
+
+        /* Custom UI Elements */
+        .status-blip {
+            position: absolute; top: 35px; right: 40px; display: flex; align-items: center;
+            font-family: var(--font-data); font-size: 0.6rem;
+        }
+        .blip-dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; animation: pulse 1.5s infinite; }
+
+        .section-divider {
+            grid-column: span 12; padding: 100px 0 40px; border-bottom: 2px solid var(--border);
+            display: flex; align-items: center; gap: 30px;
+        }
+        .section-divider h2 { font-family: var(--font-accent); font-size: 3rem; margin: 0; color: #fff; }
+        .divider-line { flex: 1; height: 1px; background: var(--border); position: relative; }
+        .divider-line::after { content: ""; position: absolute; left: 0; top: -2px; width: 50px; height: 5px; background: var(--plasma); }
+
+        /* Advanced Grid Layouts */
+        .span-hero { grid-column: span 8; grid-row: span 3; }
+        .span-tall { grid-column: span 4; grid-row: span 4; }
+        .span-square { grid-column: span 4; grid-row: span 2; }
+        .span-wide { grid-column: span 8; grid-row: span 2; }
+        .span-full { grid-column: span 12; }
+
+        /* Ticker Branding */
+        .ticker {
+            position: fixed; bottom: 0; width: 100%; background: #000;
+            border-top: 1px solid var(--plasma); padding: 12px; z-index: 4000;
+        }
+        .ticker-wrap { display: flex; animation: scroll 50s linear infinite; }
+        .ticker-item { white-space: nowrap; padding: 0 100px; color: var(--plasma); font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.8; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1200px) {
+            .shop-grid { grid-template-columns: 1fr; padding: 20px; }
+            .span-hero, .span-tall, .span-square, .span-wide, .span-full { grid-column: span 1; }
+            header { flex-direction: column; text-align: center; gap: 20px; }
+            .category-nav { top: 0; overflow-x: auto; justify-content: flex-start; }
+        }
+
+        /* Animations */
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(0, 255, 204, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 204, 0); } }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        .floating-contact {
+            position: fixed; right: 40px; bottom: 100px; z-index: 5000;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+        .contact-pill {
+            background: var(--panel); border: 1px solid var(--plasma); padding: 15px 25px;
+            color: #fff; font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none;
+            backdrop-filter: blur(10px); transition: 0.4s; display: flex; align-items: center; gap: 15px;
+        }
+        .contact-pill:hover { background: var(--plasma); color: var(--void); transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+<div class="bg-container">
+    <div class="bg-grid" id="parallax-grid"></div>
+</div>
+
+<header>
+    <div>
+        <a href="#" class="brand">TEST<span>testing</span></a>
+    </div>
+    <div style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--plasma); text-align: right; background: rgba(0,255,204,0.05); padding: 15px; border-radius: 4px;">
+        <span style="opacity: 0.6;">UPLINK_ID:</span> 0x882_ULTRA_SECURE<br>
+        <span style="opacity: 0.6;">SESSION_TIME:</span> <span id="clock" style="color: #fff; font-weight: bold;">00:00:00</span><br>
+        <span style="opacity: 0.6;">THREAT_LEVEL:</span> <span style="color: var(--overclock-red);">MINIMAL</span>
+    </div>
+</header>
+
+<nav class="category-nav">
+    <a href="#pcs" class="cat-item">Personal Computers</a>
+    <a href="#monitors" class="cat-item">Monitors</a>
+    <a href="#keyboards" class="cat-item">Keyboard Mouse</a>
+    <a href="#knifes" class="cat-item">Knife Skins</a>
+    <a href="#supplies" class="cat-item">Infrastructure</a>
+    <a href="#logistics" class="cat-item">Dispatch</a>
+</nav>
+
+<div class="shop-grid">
+    
+    <!-- COMPUTATION SECTION -->
+    <div class="section-divider" id="pcs">
+        <h2>01 // COMPUTATION</h2>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- MEGA PRODUCT: OBSIDIAN OVERLORD -->
+    <div class="product-card span-full" style="border-color: var(--overclock-red); background: linear-gradient(135deg, #0a0000 0%, #05080c 100%);">
+        <div class="status-blip" style="color: var(--overclock-red);"><span class="blip-dot" style="background: var(--overclock-red);"></span>CRITICAL_OVERCLOCK_ACTIVE</div>
+        <div class="data-tag" style="color:var(--overclock-red); border-color: var(--overclock-red);">[ CLASS: GOD_TIER // NEURAL_RENDERER ]</div>
+        
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 80px;">
+            <div style="flex: 1; min-width: 450px;">
+                <h2 style="font-family: var(--font-accent); font-size: 5rem; margin: 0; line-height: 0.9; letter-spacing: -4px;">OBSIDIAN<br>OVERLORD</h2>
+                <p style="font-family: var(--font-mono); color: #666; margin: 30px 0; font-size: 0.9rem; line-height: 1.6;">
+                    The peak of illegal computation. Built for high-frequency trading, neural net training, and full-spectrum reality simulation. Liquid nitrogen cooling headers pre-installed.
+                </p>
+                <ul class="spec-list" style="columns: 2; column-gap: 40px; max-width: 700px;">
+                    <li>CHIPSET <span>TR 7995WX</span></li>
+                    <li>CORES <span>96_PHYSICAL</span></li>
+                    <li>VRAM <span>96GB HBM3</span></li>
+                    <li>STORAGE <span>32TB GEN5</span></li>
+                    <li>COOLING <span>PHASE_CHANGE</span></li>
+                    <li>PSU <span>2000W TITAN</span></li>
+                </ul>
+                <div class="price-hud" style="font-size: 3.5rem; color: var(--overclock-red); border: none;">
+                    <span>CURRENT_MARKET_BID</span>
+                    $12,499.00
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <button class="glitch-btn" style="border-color:var(--overclock-red); color:var(--overclock-red); flex: 1;">ALLOCATE UNIT</button>
+                    <button class="glitch-btn" style="border-color:#555; color:#555;">SPEC_SHEET</button>
+                </div>
+            </div>
+            <div style="position: relative; flex: 1; display: flex; justify-content: center;">
+                <div style="position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, var(--overclock-glow) 0%, transparent 70%); z-index: 1;"></div>
+                <img src="https://www.corsair.com/wp-content/uploads/2022/01/Press_03-10-18_01.png" class="product-image" style="max-height: 600px; z-index: 2; filter: drop-shadow(0 0 50px #000);">
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card span-hero">
+        <div class="status-blip"><span class="blip-dot" style="background: var(--plasma);"></span>UPLINK_VERIFIED</div>
+        <div class="data-tag">[ SERIES: NEON_GHOST // V4.2 ]</div>
+        <div style="display: flex; gap: 50px; align-items: center;">
+             <img src="https://viprtech.com/wp-content/uploads/2024/06/Ghost-4-White-Main-NoBG-new.png" style="width: 600px; height: auto;">
+             <div style="flex: 1;">
+                <h2 style="font-family: var(--font-accent); font-size: 2.5rem; margin-bottom: 10px;">NEON GHOST</h2>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #555; margin-bottom: 30px;">Optimized for low-latency tactical execution.</p>
+                <ul class="spec-list">
+                    <li>CPU <span>i9-14900KS // 6.2GHZ</span></li>
+                    <li>GPU <span>RTX 5090 LIQUID</span></li>
+                    <li>RAM <span>128GB DDR5 8200</span></li>
+                </ul>
+                <div class="price-hud"><span>CREDIT_COST</span>$4,299.00</div>
+                <button class="glitch-btn" style="width:100%">INTEGRATE RIG</button>
+             </div>
+        </div>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ TYPE: SFF // APEX XTREME ]</div>
+        <img src="https://apexgamingpcs.com/cdn/shop/files/Xtreme_5080-5090.png?v=1778084544"
+        </div>
+        <h3 style="font-family: var(--font-accent); margin: 0;">APEX XTREME</h3>
+        <p style="font-size: 0.7rem; color: #555; font-family: var(--font-mono);">Portable warfare unit. 7L displacement.</p>
+        <div class="price-hud"><span>VAL_CREDITS</span>$2,150.00</div>
+        <button class="glitch-btn">DEPLOY NODE</button>
+    </div>
+
+    <!-- VISUAL INTERFACE SECTION -->
+    <div class="section-divider" id="monitors">
+        <h2>02 // VISUAL_INTERFACE</h2>
+        <div class="divider-line"></div>
+    </div>
+
+    <div class="product-card span-hero">
+        <div class="status-blip"><span class="blip-dot" style="background: var(--plasma);"></span>SIGNAL_LOCKED</div>
+        <div class="data-tag">[ PANEL: QD-OLED // G-SYNC_ULTIMATE ]</div>
+        <div style="display: flex; gap: 50px; align-items: center;">
+            <div style="flex: 1;">
+                <h2 style="font-family: var(--font-accent); font-size: 2.8rem;">SPECTRE OLED</h2>
+                <ul class="spec-list">
+                    <li>REFRESH <span>360HZ NATIVE</span></li>
+                    <li>LATENCY <span>0.03MS GTG</span></li>
+                    <li>COLOR <span>99.9% DCI-P3</span></li>
+                    <li>HDR <span>TRUE BLACK 500</span></li>
+                </ul>
+                <div class="price-hud"><span>UNIT_PRICE</span>$1,499.00</div>
+                <button class="glitch-btn" style="width:100%">ESTABLISH UPLINK</button>
+            </div>
+            <img src="https://cdn.sanity.io/images/hf5b3axp/production/26c0b403a03ef5b40154fe7cb450e30c3acb553c-5280x4920.png?w=1920&fit=max&auto=format" style="width: 800px; height: auto;">
+        </div>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ MODEL: PG27_PRO ]</div>
+        <img src="https://dlcdnwebimgs.asus.com/gain/D26349C3-97F2-4A59-8087-E09882C0D455" class="product-image">
+        <h3 style="font-family: var(--font-accent); margin: 0;">ROG SWIFT PG27</h3>
+        <ul class="spec-list">
+            <li>RES <span>1440P ULTRA</span></li>
+            <li>SYNC <span>REFLEX_ENABLED</span></li>
+        </ul>
+        <div class="price-hud">$699.00</div>
+        <button class="glitch-btn">ACTIVATE</button>
+    </div>
+
+    <!-- INPUT MECHANISMS -->
+    <div class="section-divider" id="keyboards">
+        <h2>03 // INPUT_MECHANISMS</h2>
+        <div class="divider-line"></div>
+    </div>
+
+    <div class="product-card span-tall">
+        <div class="data-tag">[ SENSOR: HALL_EFFECT ]</div>
+        <img src="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2023/09/steelseries-apex-pro-tkl-2023-20.jpg?w=1600&h=900&fit=crop" class="product-image" style="max-height: 380px;">
+        <h2 style="font-family: var(--font-accent);">APEX PRO TKL</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #555;">Magnetic actuation for frame-perfect inputs.</p>
+        <ul class="spec-list">
+            <li>RESPONSE <span>0.54MS</span></li>
+            <li>ACTUATION <span>ADJUSTABLE</span></li>
+            <li>KEYS <span>PBT_ARMOR</span></li>
+        </ul>
+        <div class="price-hud"><span>VAL_CREDITS</span>$189.00</div>
+        <button class="glitch-btn" style="width:100%">SYNC INPUT</button>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ TYPE: ULTRA_LIGHT ]</div>
+        <img src="https://m.media-amazon.com/images/I/61Pn2Gw22LL.jpg" class="product-image">
+        <h3 style="font-family: var(--font-accent);">SHARK X11</h3>
+        <div class="price-hud">$35.00</div>
+        <button class="glitch-btn">DEEP_LINK</button>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ TYPE: PRO_WIRELESS ]</div>
+        <img src="https://x86.mn/wp-content/uploads/2024/09/Logitech-G-PRO-X-Superlight-2-Wireless-white.webp" class="product-image">
+        <h3 style="font-family: var(--font-accent);">SUPERLIGHT 2</h3>
+        <div class="price-hud">$159.00</div>
+        <button class="glitch-btn">ACQUIRE SENSOR</button>
+    </div>
+
+    <!-- COVERT ARMORY -->
+    <div class="section-divider" id="knifes">
+        <h2 style="color: var(--covert);">04 // COVERT_ARMORY</h2>
+        <div class="divider-line" style="background: var(--covert);"></div>
+    </div>
+
+    <div class="product-card span-tall" style="border-color: var(--covert); background: rgba(235, 75, 75, 0.02);">
+        <div class="status-blip" style="color:var(--covert);"><span class="blip-dot" style="background:var(--covert);"></span>LEGENDARY_GRADE</div>
+        <div class="data-tag" style="color:var(--covert); border-color: var(--covert);">[ ITEM: KARAMBIT // SAPPHIRE ]</div>
+        <img src="https://community.fastly.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SA1iUzv5mvOR7cDm7lA4i4AKJk4jxNWWebgAlA8dwQLMOshmwm9y0Puni5Qba3ohEni-r33xA7X5o4uZTV6ch5OSJ2C8W7sST/360fx360f" class="product-image" style="max-height: 400px; filter: drop-shadow(0 0 30px rgba(235, 75, 75, 0.3));">
+        <h2 style="font-family: var(--font-accent);">SAPPHIRE v4</h2>
+        <ul class="spec-list">
+            <li>FLOAT <span>0.000127</span></li>
+            <li>PATTERN <span>#421_BLUE</span></li>
+        </ul>
+        <div class="price-hud" style="color: var(--covert); border-color: var(--covert);">$8,250.00</div>
+        <button class="glitch-btn" style="border-color:var(--covert); color:var(--covert); width:100%">EXTRACT BLADE</button>
+    </div>
+
+    <div class="product-card span-square" style="border-color: var(--covert);">
+        <div class="data-tag" style="color:var(--covert);">[ ITEM: BUTTERFLY ]</div>
+        <img src="https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf0ebcZThQ6tCvq4GGqPr1Ibndk1RX6cF0teXI8oThxlft-kRsMTqhLIORJwNqYg2E-ge9kOzt18fptMzNzHNg7HQm43bYm0SpwUYb_LdKp9c" class="product-image">
+        <h3 style="font-family: var(--font-accent);">MARBLE FADE</h3>
+        <div class="price-hud" style="color: var(--covert); border: none;">$14,100.00</div>
+        <button class="glitch-btn" style="border-color:var(--covert); color:var(--covert);">SECURE ITEM</button>
+    </div>
+
+    <div class="product-card span-square" style="border-color: var(--covert);">
+        <div class="data-tag" style="color:var(--covert);">[ ITEM: M9_BAYONET ]</div>
+        <img src="https://community.fastly.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Wts2sab1iLvWHMWSF_uMvj-NoVha_mg8ijDCAnobsLGWebgVzA5EjQrMJ40G9xIHhMu_j4wOM2oJMnCuq2nlN73w54OdRVqoj5OSJ2HZV8Guh/360fx360f" class="product-image">
+        <h3 style="font-family: var(--font-accent);">LORE EDITION</h3>
+        <div class="price-hud" style="color: var(--covert); border: none;">$11,800.00</div>
+        <button class="glitch-btn" style="border-color:var(--covert); color:var(--covert);">SECURE ITEM</button>
+    </div>
+
+</div>
+
+<div class="section-divider" id="gpu">
+        <h2>GRAPHIC CARDS</h2>
+        <div class="divider-line"></div>
+    </div>
+
+    <div class="product-card span-wide">
+        <div class="status-blip"><span class="blip-dot" style="background: var(--plasma);"></span>THERMAL_STABLE</div>
+        <div class="data-tag">[ ARCHITECTURE: BLACKWELL // RTX 5090 ]</div>
+        <div style="display: flex; gap: 50px; align-items: center;">
+             <img src="https://dlcdnwebimgs.asus.com/files/media/2473ffde-c3ac-4533-9dd5-e5896f281998/v1/img/software/aurasync.jpg" style="width: 450px; height: auto; filter: drop-shadow(0 0 30px var(--plasma-glow));">
+             <div style="flex: 1;">
+                <h2 style="font-family: var(--font-accent); font-size: 2.2rem; margin-bottom: 10px;">ROG STRIX 5090</h2>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #555; margin-bottom: 20px;">24,576 CUDA cores. Real-time path tracing at 240FPS.</p>
+                <ul class="spec-list">
+                    <li>VRAM <span>32GB GDDR7</span></li>
+                    <li>BUS <span>512-BIT</span></li>
+                    <li>CLOCK <span>2.9 GHZ BOOST</span></li>
+                </ul>
+                <div class="price-hud"><span>CREDIT_COST</span>$1,999.00</div>
+                <button class="glitch-btn" style="width:100%">MOUNT CORE</button>
+             </div>
+        </div>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ SERIES: PRO_VIZ // A6000 ]</div>
+        <img src="https://external-preview.redd.it/nvidia-rtx-a6000-ada-workstation-gpu-officially-costs-6-800-v0-RArD0v9MkpOQu7B9nS6fmEeK-7uodD56dmFxYK_1jkw.jpg?auto=webp&s=dcd79a187056401f6dd8ccb5bc62111cd21f3e0b" class="product-image">
+        <h3 style="font-family: var(--font-accent); margin: 0;">NVIDIA RTX A6000</h3>
+        <p style="font-size: 0.7rem; color: #555; font-family: var(--font-mono);">Workstation grade. Neural rendering optimized.</p>
+        <div class="price-hud"><span>VAL_CREDITS</span>$4,650.00</div>
+        <button class="glitch-btn">ACQUIRE ASSET</button>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ CHIPSET: RX 7900 XTX ]</div>
+        <img src="https://external-preview.redd.it/gigabyte-unveils-radeon-rx-9070-xt-aorus-and-gaming-series-v0-pn3QNlk1jms27aKa0JABOyt1DyYwJAvDNJyZnOLKz4w.jpg?auto=webp&s=5dca382d34d6c64ee394c1d3eeb3183653d414f7" class="product-image">
+        <h3 style="font-family: var(--font-accent); margin: 0;">RADEON ELITE</h3>
+        <ul class="spec-list">
+            <li>VRAM <span>24GB GDDR6</span></li>
+            <li>TECH <span>FSR 4.0 READY</span></li>
+        </ul>
+        <div class="price-hud">$949.00</div>
+        <button class="glitch-btn">OVERCLOCK</button>
+    </div>
+
+    <div class="section-divider" id="chairs">
+        <h2>04 // COMMAND_STATIONS</h2>
+        <div class="divider-line"></div>
+    </div>
+
+    <div class="product-card span-tall">
+        <div class="status-blip"><span class="blip-dot" style="background: var(--plasma);"></span>NEURAL_SYNK_ACTIVE</div>
+        <div class="data-tag">[ MODEL: TITAN_EVO // CYBERPUNK_ED ]</div>
+        <img src="https://images.secretlab.co/theme/common/2022-titan-evo-splash-main-sm-min.png" style="width: 500px; height: auto; filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.1));">
+        <h2 style="font-family: var(--font-accent);">TITAN EVO 2022</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #555;">Advanced lumbar support for 48-hour sessions.</p>
+        <ul class="spec-list">
+            <li>MATERIAL <span>HYBRID_LEATHERETTE</span></li>
+            <li>LUMBAR <span>4-WAY_ADAPTIVE</span></li>
+            <li>RECLINE <span>165_DEGREES</span></li>
+        </ul>
+        <div class="price-hud"><span>VAL_CREDITS</span>$629.00</div>
+        <button class="glitch-btn" style="width:100%">SECURE THRONE</button>
+    </div>
+
+    <div class="product-card span-hero">
+        <div class="status-blip"><span class="blip-dot" style="background: var(--plasma);"></span>BIOMETRIC_LOCK</div>
+        <div class="data-tag">[ COLLAB: HERMAN_MILLER // LOGI_G ]</div>
+        <div style="display: flex; gap: 50px; align-items: center;">
+             <div style="flex: 1;">
+                <h2 style="font-family: var(--font-accent); font-size: 2.5rem; margin-bottom: 10px;">EMBODY G-PRO</h2>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #555; margin-bottom: 30px;">Medical-grade ergonomics for high-stakes competition.</p>
+                <ul class="spec-list">
+                    <li>DENSITY <span>COPPER_INFUSED_FOAM</span></li>
+                    <li>SUPPORT <span>POSTUREFIT_SL</span></li>
+                    <li>WARRANTY <span>12_YEAR_UPLINK</span></li>
+                </ul>
+                <div class="price-hud"><span>CREDIT_COST</span>$1,695.00</div>
+                <button class="glitch-btn" style="width:100%">INITIALIZE SEATING</button>
+             </div>
+             <img src="https://ukstore.hermanmiller.com/cdn/shop/files/Embody_Gaming-Cyan-01.png?height=1180&v=1722610756&width=960" style="width: 500px; height: auto; filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.1));">
+        </div>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ TYPE: COMPACT // ISKUR_X ]</div>
+        <img src="https://dl.razerzone.com/src/4677/4677-1-en-v3.png" style="width: 500px; height: auto; filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.1));">
+        <h3 style="font-family: var(--font-accent); margin: 0;">RAZER ISKUR X</h3>
+        <p style="font-size: 0.7rem; color: #555; font-family: var(--font-mono);">Reinforced steel core body.</p>
+        <div class="price-hud"><span>VAL_CREDITS</span>$399.00</div>
+        <button class="glitch-btn">DOCK UNIT</button>
+    </div>
+
+    <div class="section-divider" id="figures">
+        <h2 style="color: var(--gold);">05 // NEO_CULTURE_TOTEMS</h2>
+        <div class="divider-line" style="background: var(--gold);"></div>
+    </div>
+
+    <div class="product-card span-hero" style="border-color: var(--gold); background: linear-gradient(135deg, #0a0800 0%, #05080c 100%);">
+        <div class="status-blip" style="color: var(--gold);"><span class="blip-dot" style="background: var(--gold);"></span>ULTRA_RARE_COLLECTIBLE</div>
+        <div class="data-tag" style="color:var(--gold); border-color: var(--gold);">[ ARCHIVE: EVANGELION // UNIT-01 ]</div>
+        <div style="display: flex; gap: 50px; align-items: center;">
+             <img src="https://tamashiiweb.com/images/item/item_0000014571_OW7dqIBF_03.jpg" style="width: 400px; height: auto; filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.2));">
+             <div style="flex: 1;">
+                <h2 style="font-family: var(--font-accent); font-size: 2.5rem; color: #fff;">EVA-01 TEST TYPE</h2>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #888; margin-bottom: 30px;">Concept-grade polystone statue. Neural link synchronized at 400%. Limited to 500 units worldwide.</p>
+                <ul class="spec-list">
+                    <li>SCALE <span>1:4 ULTIMATE</span></li>
+                    <li>HEIGHT <span>750MM</span></li>
+                    <li>FEATURES <span>LED_INTERNAL_GLOW</span></li>
+                </ul>
+                <div class="price-hud" style="color: var(--gold); border-color: var(--gold);"><span>CREDIT_COST</span>$50.00</div>
+                <button class="glitch-btn" style="border-color:var(--gold); color:var(--gold); width:100%">CLAIM ARTIFACT</button>
+             </div>
+        </div>
+    </div>
+
+    <div class="product-card span-hero" style="border-color: var(--gold); background: linear-gradient(135deg, #0a0800 0%, #05080c 100%);">
+        <div class="status-blip" style="color: var(--gold);"><span class="blip-dot" style="background: var(--gold);"></span>ULTRA_RARE_COLLECTIBLE</div>
+        <div class="data-tag" style="color:var(--gold); border-color: var(--gold);">[ ARCHIVE: CYBERPUNK EDGERUNNERS // UNIT-01 ]</div>
+        <div style="display: flex; gap: 50px; align-items: center;">
+             <img src="https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwc8bbf960/images/REMCP-02DXS/catalog/a009-lhgP44RR.jpg" style="width: 400px; height: auto; filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.2));">
+             <div style="flex: 1;">
+                <h2 style="font-family: var(--font-accent); font-size: 2.5rem; color: #fff;">DAVID MARTINEZ</h2>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; color: #888; margin-bottom: 30px;">Concept-grade polystone statue. Neural link synchronized at 400%. Limited to 500 units worldwide.</p>
+                <ul class="spec-list">
+                    <li>SCALE <span>1:4 ULTIMATE</span></li>
+                    <li>HEIGHT <span>750MM</span></li>
+                    <li>FEATURES <span>LED_INTERNAL_GLOW</span></li>
+                </ul>
+                <div class="price-hud" style="color: var(--gold); border-color: var(--gold);"><span>CREDIT_COST</span>$45,00</div>
+                <button class="glitch-btn" style="border-color:var(--gold); color:var(--gold); width:100%">CLAIM ARTIFACT</button>
+             </div>
+        </div>
+    </div>
+
+    <div class="product-card span-square">
+        <div class="data-tag">[ SERIES: GHOST_IN_THE_SHELL ]</div>
+        <img src="https://m.media-amazon.com/images/I/51H-NREyHHL._AC_SL1000_.jpg" class="product-image">
+        <h3 style="font-family: var(--font-accent); margin: 0;">MOTOKO KUSANAGI</h3>
+        <p style="font-size: 0.7rem; color: #555; font-family: var(--font-mono);">Section 9 standard issue.</p>
+        <div class="price-hud"><span>VAL_CREDITS</span>$185.00</div>
+        <button class="glitch-btn">DE-CLOAK</button>
+    </div>
+
+<!-- LOGISTICS DISPATCH TERMINAL -->
+<div class="shop-grid" style="padding-top: 0;">
+    <div class="section-divider" id="logistics">
+        <h2>05 // LOGISTICS_DISPATCH</h2>
+        <div class="divider-line"></div>
+    </div>
+
+    <div class="product-card span-full" style="background: rgba(0, 255, 204, 0.02); padding: 60px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
+            <div>
+                <h3 style="font-family: var(--font-accent); color: var(--plasma); margin-top: 0;">DISPATCH_PROTOCOL_V9</h3>
+                <p style="font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.8; color: #777;">
+                    Initialize secure transport for high-value hardware. All shipments are routed through encrypted neutral zones in Sector 9. Acid-rain proof packaging included as standard.
+                </p>
+                
+                <div style="margin-top: 40px;">
+                    <div style="background: #000; border: 1px solid var(--border); padding: 20px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--plasma);">
+                        <div style="margin-bottom: 10px;">> HELI-DRONE_STATUS: <span style="color: #fff;">READY</span></div>
+                        <div style="margin-bottom: 10px;">> FUEL_CELLS: <span style="color: #fff;">98%</span></div>
+                        <div>> ENCRYPTION_KEY: <span style="color: #fff;">AES_256_GCM</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="delivery-form" style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label style="font-family: var(--font-data); font-size: 0.6rem; color: var(--plasma); display: block; margin-bottom: 10px;">OPERATIVE_IDENTIFIER</label>
+                    <input type="text" placeholder="ALIAS..." required style="width: 100%; background: #000; border: 1px solid var(--border); padding: 20px; color: #fff; font-family: var(--font-mono); outline: none; border-left: 4px solid var(--plasma);">
+                </div>
+                <div>
+                    <label style="font-family: var(--font-data); font-size: 0.6rem; color: var(--plasma); display: block; margin-bottom: 10px;">NEURAL_UPLINK (EMAIL)</label>
+                    <input type="email" placeholder="ENCRYPTED_ADR@PROTO.NET" required style="width: 100%; background: #000; border: 1px solid var(--border); padding: 20px; color: #fff; font-family: var(--font-mono); outline: none; border-left: 4px solid var(--plasma);">
+                </div>
+                <button type="submit" class="glitch-btn" style="margin-top: 10px; font-size: 1rem;">EXECUTE_DISPATCH</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer style="padding: 120px 40px; border-top: 1px solid var(--border); text-align: center; background: rgba(0,0,0,0.8);">
+    <div class="brand" style="font-size: 2.5rem; opacity: 0.2;">ARSENAL // END_OF_LINE</div>
+    <div style="margin-top: 40px; display: flex; justify-content: center; gap: 40px;">
+        <div style="text-align: left;">
+            <div style="font-family: var(--font-data); color: var(--plasma); font-size: 0.7rem; margin-bottom: 10px;">CORE_SYSTEMS</div>
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: #444; line-height: 2;">
+                NEURAL_LINK_v9.9<br>VECTOR_OS_v4<br>S-9_ENCRYPTION
+            </div>
+        </div>
+        <div style="text-align: left;">
+            <div style="font-family: var(--font-data); color: var(--plasma); font-size: 0.7rem; margin-bottom: 10px;">ACCESS_POINTS</div>
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: #444; line-height: 2;">
+                NORTH_GATE_TERMINAL<br>DOWNTOWN_UPLINK<br>ORBITAL_HUB_7
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="floating-contact">
+    <a href="tel:99993385" class="contact-pill">
+        <span style="color: var(--plasma);">📞</span> 99993385
+    </a>
+    <a href="https://instagram.com/flowers.mn" class="contact-pill" target="_blank">
+        <span style="color: var(--plasma);">📸</span> @flowers.mn
+    </a>
+</div>
+
+<div class="ticker">
+    <div class="ticker-wrap">
+        <div class="ticker-item">[ SYSTEM ] NEURAL INTERFACE v10.1 STABLE...</div>
+        <div class="ticker-item">[ MARKET ] OBSIDIAN OVERLORD STOCK: 01 UNIT REMAINING...</div>
+        <div class="ticker-item">[ ALERT ] SHIPMENT HIJACK ATTEMPT DETECTED IN SECTOR 4...</div>
+        <div class="ticker-item">[ PRICE ] VAL_CREDITS TRADING AT 1.24x BTC...</div>
+        <div class="ticker-item">[ SECURITY ] ENCRYPTED TRANSACTIONS MANDATORY...</div>
+        <div class="ticker-item">[ WEATHER ] ACID RAIN AT 85% CONCENTRATION IN NEON DISTRICT...</div>
+    </div>
+</div>
+
+<script>
+    // System Clock
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Intersection Observer for Active Nav
+    const observerOptions = { rootMargin: '-20% 0px -70% 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.cat-item').forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+                });
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.section-divider').forEach(section => observer.observe(section));
+
+    // Parallax Grid Effect
+    document.addEventListener('mousemove', (e) => {
+        const grid = document.getElementById('parallax-grid');
+        const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
+        const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
+        grid.style.transform = `rotateX(55deg) translateX(${moveX}px) translateY(${moveY}px)`;
+    });
+
+    // Form Interactivity
+    document.getElementById('delivery-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button');
+        const originalText = btn.innerText;
+        btn.innerText = "ENCRYPTING...";
+        btn.style.opacity = "0.5";
+        
+        setTimeout(() => {
+            btn.innerText = "DISPATCHED_TO_ORBIT";
+            btn.style.background = "var(--plasma)";
+            btn.style.color = "#000";
+            alert("UPLINK SUCCESSFUL. SHIPMENT TRACKING ID: 0x882_SEC9_DISPATCH");
+        }, 2000);
+    });
+</script>
+
+</body>
+</html>
